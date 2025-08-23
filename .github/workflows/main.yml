@@ -4,3 +4,20 @@ on:
   push:
     branches: 
       - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v2 # get code
+        - uses: actions/setup-node@v1 # setup code
+          with:
+            node-version: 12
+        - run: npm ci # this means install
+        - run: npm test # test code
+        - run: npm run build # build code
+        - run: npm run deploy # deploy code
+
+
+        
+          
